@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>きりのよい数をつくる「あいぼん」</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+    background:linear-gradient(160deg,#2b7a3d,#3d9a4e 55%,#5cb85c);
+    color:#fff; min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    user-select:none; -webkit-user-select:none; touch-action:manipulation;
+  }
+  .screen { display:none; width:100%; max-width:560px; padding:12px; flex-direction:column; align-items:center; }
+  .screen.active { display:flex; }
+  h1 { font-size:26px; text-align:center; line-height:1.35; text-shadow:2px 2px 0 #0005; margin:12px 0 4px; }
+  .sub { font-size:14px; color:#fff9c4; text-align:center; margin-bottom:12px; }
+
+  .btn {
+    width:100%; margin:7px 0; padding:14px; font-size:18px; font-family:inherit; font-weight:bold;
+    border:none; border-radius:16px; cursor:pointer; color:#333; box-shadow:0 4px 0 #0005; transition:transform .05s;
+  }
+  .btn:active { transform:translateY(3px); box-shadow:0 1px 0 #0005; }
+  .btn small { display:block; font-size:12px; font-weight:normal; margin-top:4px; }
+  .b-learn { background:#fff59d; } .b-10 { background:#b3e5fc; } .b-100 { background:#ffcdd2; }
+  .b-1000 { background:#e1bee7; } .b-mul { background:#ffe0b2; } .b-kufu { background:#c8e6c9; }
+  .b-home { background:#fff; }
+
+  .card { width:100%; background:#fffdf3; color:#333; border-radius:18px; padding:18px 16px; margin:8px 0; box-shadow:0 4px 14px #0004; }
+  .card h2 { font-size:20px; margin-bottom:10px; color:#1b5e20; }
+  .card p, .card li { font-size:15px; line-height:1.9; }
+  .card ul { padding-left:20px; }
+  table.pair { border-collapse:collapse; width:100%; margin:8px 0; }
+  table.pair th, table.pair td { border:2px solid #8bc34a; text-align:center; padding:6px 4px; font-size:15px; color:#222; }
+  table.pair th { background:#dcedc8; }
+  .hl { background:#fff176; border-radius:6px; padding:0 4px; font-weight:bold; }
+  .ex { background:#f1f8e9; border-left:6px solid #8bc34a; padding:8px 10px; margin:8px 0; font-size:15px; line-height:1.9; color:#222; border-radius:6px; }
+  .ex b { color:#c62828; }
+  .btnrow { display:flex; gap:10px; width:100%; margin-top:10px; }
+  .btnrow button { flex:1; font-size:16px; font-family:inherit; font-weight:bold; padding:12px; border:none; border-radius:14px; cursor:pointer; box-shadow:0 4px 0 #0005; }
+
+  .hud { width:100%; display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px; }
+  .hud .chip { background:#ffffff22; padding:4px 10px; border-radius:999px; }
+  .battle { width:100%; background:#ffffffee; border-radius:18px; padding:16px; text-align:center; color:#222; min-height:150px; }
+  .q { font-size:36px; font-weight:bold; margin:10px 0; letter-spacing:1px; }
+  .q .box { display:inline-block; min-width:60px; border-bottom:4px solid #2b7a3d; color:#2b7a3d; }
+  .msg { min-height:22px; font-size:15px; font-weight:bold; }
+  .msg.good { color:#2e7d32; } .msg.bad { color:#c62828; }
+  .tip { min-height:18px; font-size:13px; color:#555; margin-top:6px; }
+
+  .pad { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; width:100%; max-width:340px; margin-top:12px; }
+  .pad button { font-size:24px; font-family:inherit; font-weight:bold; padding:14px 0; border:none; border-radius:14px; background:#fff; color:#222; box-shadow:0 4px 0 #0005; cursor:pointer; }
+  .pad button:active { transform:translateY(3px); box-shadow:none; }
+  .pad .ok { background:#fff176; } .pad .del { background:#ffcdd2; }
+
+  .result { text-align:center; }
+  .result .big { font-size:26px; font-weight:bold; margin:8px 0; }
+  .stampbox { font-size:52px; }
+  .best { font-size:14px; color:#33691e; background:#dcedc8; border-radius:10px; padding:8px; margin-top:8px; }
+</style>
+</head>
+<body>
+
+<!-- ============ タイトル ============ -->
+<div class="screen active" id="scr-title">
+  <h1>🤝 きりのよい数をつくる<br>「あいぼん」 🤝</h1>
+  <div class="sub">あいぼんを おぼえて、けいさんを くふう しよう！</div>
+  <button class="btn b-learn" id="btnLearn">📖 あいぼんを まなぶ
+    <small>10・100・1000・かけ算の あいぼん表</small></button>
+  <button class="btn b-10" data-mode="add10">🟦 10のあいぼん クイズ
+    <small>7＋□＝10 みたいな もんだい 10問</small></button>
+  <button class="btn b-100" data-mode="add100">🟥 100のあいぼん クイズ
+    <small>98＋□＝100 みたいな もんだい 10問</small></button>
+  <button class="btn b-1000" data-mode="add1000">🟪 1000のあいぼん クイズ
+    <small>600＋□＝1000 みたいな もんだい 10問</small></button>
+  <button class="btn b-mul" data-mode="mul">🟧 かけ算のあいぼん クイズ
+    <small>25×□＝100 みたいな もんだい 10問</small></button>
+  <button class="btn b-kufu" id="btnKufu">💡 くふうで使うには？
+    <small>98＋57 や 25×37×4 の 計算のコツ</small></button>
+  <div class="best" id="bestBox">まだ きろくが ないよ。ちょうせん してみよう！</div>
+</div>
+
+<!-- ============ まなぶ ============ -->
+<div class="screen" id="scr-learn">
+  <div class="card">
+    <h2>🤝 あいぼんって？</h2>
+    <p>たすと <span class="hl">きりのよい数（10・100・1000）</span>に なる、ふたり组の ことだよ。</p>
+    <p>「7の あいぼんは 3」「98の あいぼんは 2」みたいに ね！</p>
+  </div>
+  <div class="card">
+    <h2>🟦 10のあいぼん</h2>
+    <table class="pair" id="pair10"></table>
+  </div>
+  <div class="card">
+    <h2>🟥 100のあいぼん（いちおし！）</h2>
+    <table class="pair" id="pair100"></table>
+  </div>
+  <div class="card">
+    <h2>🟪 1000のあいぼん（じゅうおし！）</h2>
+    <table class="pair" id="pair1000"></table>
+  </div>
+  <div class="card">
+    <h2>🟧 かけ算のあいぼん</h2>
+    <p>かけ算にも あいぼんが いるよ！</p>
+    <div class="ex">2×5＝10　　25×<b>4</b>＝100　　125×<b>8</b>＝1000</div>
+    <p>25と4、125と8 は だいじな あいぼん！</p>
+  </div>
+  <div class="btnrow">
+    <button class="b-kufu btn" id="btnKufu2">💡 くふうで使うには？ ▶</button>
+    <button class="b-home btn" data-home>🏠 もどる</button>
+  </div>
+</div>
+
+<!-- ============ くふうで使う ============ -->
+<div class="screen" id="scr-kufu">
+  <div class="card">
+    <h2>💡 あいぼんで かずを かぞえやすく！</h2>
+    <div class="ex">
+      ＜たし算＞<br>
+      <b>98＋57</b> は…<br>
+      98の あいぼんは <b>2</b>。98＋2＝100 に してから、<br>
+      100＋55＝<b>155</b>　これで あたまの中 らくらく！
+    </div>
+    <div class="ex">
+      ＜ひき算＞<br>
+      <b>100−64</b> は…<br>
+      「64と いくつで 100に なる？」＝ 64の あいぼん <b>36</b>！<br>
+      じゃんび を かえると すっと ひけるよ。
+    </div>
+    <div class="ex">
+      ＜かけ算（たし算より ざっくりのぞいて！）＞<br>
+      <b>25×37×4</b> は…<br>
+      25の あいぼんは 4。はやく 25×4＝100 に してから、<br>
+      100×37＝<b>3700</b>　じゅん番を かえるだけ！
+    </div>
+    <div class="ex">
+      <b>125×8×23</b> は…<br>
+      125×8＝1000 に してから 1000×23＝<b>23000</b>！
+    </div>
+  </div>
+  <div class="btnrow">
+    <button class="b-100 btn" data-mode="add100">🟥 100のあいぼん を れんしゅう ▶</button>
+    <button class="b-home btn" data-home>🏠 もどる</button>
+  </div>
+</div>
+
+<!-- ============ クイズ ============ -->
+<div class="screen" id="scr-quiz">
+  <div class="hud">
+    <span class="chip" id="quizName">クイズ</span>
+    <span class="chip" id="quizProg">1/10</span>
+    <span class="chip" id="quizScore">⭕0</span>
+  </div>
+  <div class="battle">
+    <div class="q" id="qText">？</div>
+    <div class="msg" id="msg"></div>
+    <div class="tip" id="tip"></div>
+  </div>
+  <div class="pad">
+    <button data-d="1">1</button><button data-d="2">2</button><button data-d="3">3</button>
+    <button data-d="4">4</button><button data-d="5">5</button><button data-d="6">6</button>
+    <button data-d="7">7</button><button data-d="8">8</button><button data-d="9">9</button>
+    <button class="del" id="btnDel">⌫</button><button data-d="0">0</button><button class="ok" id="btnOk">決定</button>
+  </div>
+</div>
+
+<!-- ============ けっか ============ -->
+<div class="screen" id="scr-result">
+  <div class="card result">
+    <div class="stampbox" id="resStamp">🌟</div>
+    <div class="big" id="resText"></div>
+    <div id="resDetail" style="font-size:15px;line-height:1.9;"></div>
+    <div class="best" id="resBest"></div>
+  </div>
+  <div class="btnrow">
+    <button class="b-100 btn" id="btnAgain">もう1かい！</button>
+    <button class="b-home btn" data-home>🏠 タイトル</button>
+  </div>
+</div>
+
+<script>
+/*__CORE_START__*/
+// ===== 純粋ロジック（テスト対象）=====
+function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function pick(arr){ return arr[randInt(0,arr.length-1)]; }
+
+// 10のあいぼん: a＋□＝10 / □＋a＝10
+function genAdd10(){
+  const a=randInt(1,9);
+  const front=Math.random()<0.5;
+  return front ? {q:a+'＋□＝10', a:10-a, tip:a+'の あいぼんは '+(10-a)+'！'}
+               : {q:'□＋'+a+'＝10', a:10-a, tip:a+'の あいぼんは '+(10-a)+'！'};
+}
+// 100のあいぼん: 98＋□＝100 / □＋45＝100
+function genAdd100(){
+  const r=Math.random();
+  let a;
+  if(r<0.4){ a=randInt(1,9); }               // 100−1〜9 は 99〜91（1の位0の きれいな形）
+  else if(r<0.8){ a=randInt(1,19)*5; }        // 5の倍数（75,45…）
+  else { a=randInt(1,99); }                   // その他 2けた
+  const front=Math.random()<0.5;
+  return front ? {q:a+'＋□＝100', a:100-a, tip:a+'の あいぼんは '+(100-a)+'！'}
+               : {q:'□＋'+a+'＝100', a:100-a, tip:a+'の あいぼんは '+(100-a)+'！'};
+}
+// 1000のあいぼん: 600＋□＝1000 / □＋370＝1000（10の倍数）
+function genAdd1000(){
+  const a=randInt(1,99)*10;
+  const front=Math.random()<0.5;
+  return front ? {q:a+'＋□＝1000', a:1000-a, tip:a+'の あいぼんは '+(1000-a)+'！'}
+               : {q:'□＋'+a+'＝1000', a:1000-a, tip:a+'の あいぼんは '+(1000-a)+'！'};
+}
+// かけ算のあいぼん: 25×□＝100 / □×4＝100 など（2×5=10, 4×25=100, 8×125=1000 系）
+const MUL_PAIRS=[ // [たがけられる側を必ず整数にする组]
+  [2,5,10],[5,2,10],
+  [4,25,100],[25,4,100],[20,5,100],[50,2,100],[10,10,100],
+  [8,125,1000],[125,8,1000],[200,5,1000],[500,2,1000],[40,25,1000],[250,4,1000],[100,10,1000]
+];
+function genMul(){
+  const [x,y,t]=pick(MUL_PAIRS);
+  const front=Math.random()<0.5; // front: 左が x、□が y
+  return front ? {q:x+'×□＝'+t, a:y, tip:x+'の あいぼんは '+y+'！'}
+               : {q:'□×'+y+'＝'+t, a:x, tip:y+'の あいぼんは '+x+'！'};
+}
+function genQuiz(mode){
+  if(mode==='add10') return genAdd10();
+  if(mode==='add100') return genAdd100();
+  if(mode==='add1000') return genAdd1000();
+  if(mode==='mul') return genMul();
+  throw new Error('unknown mode '+mode);
+}
+// モード名と1回の問題数
+const MODE_INFO={
+  add10:{name:'🟦 10のあいぼん'}, add100:{name:'🟥 100のあいぼん'},
+  add1000:{name:'🟪 1000のあいぼん'}, mul:{name:'🟧 かけ算のあいぼん'}
+};
+function QUIZ_COUNT(){ return 10; }
+// 記録の文言（星の数）: 正解数から 1〜3つ
+function stars(score,total){
+  if(score===total) return '🌟🌟🌟';
+  if(score>=Math.ceil(total*0.7)) return '🌟🌟';
+  if(score>=Math.ceil(total*0.4)) return '🌟';
+  return '🌱';
+}
+// まなぶ画面の あいぼん表の行（stepごとに ぼうりょく。全部が ペアになることを 備考に出す）
+function pairRows(target, step){
+  const rows=[];
+  for(let i=step;i<target;i+=step){ rows.push([i,target-i]); }
+  return rows;
+}
+/*__CORE_END__*/
+
+// ===== 状態 =====
+const $=id=>document.getElementById(id);
+let S=null;
+let soundOn=true;
+
+// ===== サウンド =====
+let AC=null;
+function beep(freq,dur,type='sine',vol=.15){
+  if(!soundOn) return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(), g=AC.createGain();
+    o.type=type; o.frequency.value=freq; g.gain.value=vol;
+    o.connect(g); g.connect(AC.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+dur);
+    o.stop(AC.currentTime+dur);
+  }catch(e){}
+}
+function sndOK(){ beep(660,.09); setTimeout(()=>beep(880,.12),90); }
+function sndNG(){ beep(180,.22,'square'); }
+function sndDone(){ [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.18),i*140)); }
+
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); $(id).classList.add('active'); window.scrollTo(0,0); }
+
+// ===== 記録 =====
+function loadBest(){ try{ return JSON.parse(localStorage.getItem('aibon_best')||'{}'); }catch(e){ return {}; } }
+function saveBest(b){ try{ localStorage.setItem('aibon_best',JSON.stringify(b)); }catch(e){} }
+function renderBest(){
+  const b=loadBest(); const rows=[];
+  for(const k of Object.keys(MODE_INFO)){
+    if(b[k]) rows.push(MODE_INFO[k].name+'：けっか '+stars(b[k].score,QUIZ_COUNT())+'（'+b[k].date+'）');
+  }
+  $('bestBox').innerHTML = rows.length ? '⭐ きょうまでの きろく<br>'+rows.join('<br>')
+    : 'まだ きろくが ないよ。ちょうせん してみよう！';
+}
+
+// ===== まなぶ画面の表を生成 =====
+function renderPairs(){
+  const mk=(target,step,headA,headB)=>{
+    let h='<tr><th>'+headA+'</th><th>＋</th><th>'+headB+'</th><th>＝</th><th>'+target+'</th></tr>';
+    for(const [a,b] of pairRows(target,step)) h+=`<tr><td>${a}</td><td>＋</td><td>${b}</td><td>＝</td><td>${target}</td></tr>`;
+    return h;
+  };
+  $('pair10').innerHTML = mk(10,1,'こども','こども')+'<p style="font-size:13px;margin-top:6px;">※ ぜんぶで 4ペア（1と9、2と8、3と7、4と6）</p>';
+  $('pair100').innerHTML = mk(100,10,'きょう','きょう')+'<p style="font-size:13px;margin-top:6px;">※ じゅうの位が そろうと あいぼんは ひとつ ずれれば いい（例：98の あいぼんは 2）</p>';
+  $('pair1000').innerHTML = mk(1000,100,'だい','だい')+'<p style="font-size:13px;margin-top:6px;">※ 100の あいぼんが できれば 1000も おなじ しくみ！</p>';
+}
+
+// ===== クイズ進行 =====
+function startQuiz(mode){
+  S={ mode, idx:0, score:0, input:'', wrong:[], cur:null };
+  $('quizName').textContent=MODE_INFO[mode].name;
+  show('scr-quiz');
+  nextQ();
+}
+function nextQ(){
+  if(S.idx>=QUIZ_COUNT()){ finishQuiz(); return; }
+  S.cur=genQuiz(S.mode);
+  S.input='';
+  renderQ();
+}
+function renderQ(){
+  $('qText').innerHTML=S.cur.q.replace('□','<span class="box">'+(S.input||'　')+'</span>');
+  $('msg').textContent=''; $('msg').className='msg';
+  $('tip').textContent='';
+  $('quizProg').textContent=(S.idx+1)+'/'+QUIZ_COUNT();
+  $('quizScore').textContent='⭕'+S.score;
+}
+function press(d){
+  if(d==='del'){ S.input=S.input.slice(0,-1); }
+  else if(d==='ok'){ submit(); return; }
+  else if(S.input.length<4){ S.input+=d; }
+  renderQ();
+}
+function submit(){
+  if(S.input==='') return;
+  const norm=String(S.input).trim().replace(/[０-９]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0xFEE0));
+  if(Number(norm)===Number(S.cur.a)){
+    sndOK(); S.score++;
+    $('msg').textContent='せいかい！ '+S.cur.tip; $('msg').className='msg good';
+    S.idx++;
+    setTimeout(nextQ,650);
+  } else {
+    sndNG();
+    $('msg').textContent='おしい！ もういちど かんがえよう'; $('msg').className='msg bad';
+    if(!S.wrong.includes(S.cur)) S.wrong.push(S.cur);
+  }
+}
+function finishQuiz(){
+  sndDone();
+  const st=stars(S.score,QUIZ_COUNT());
+  $('resStamp').textContent = S.score===QUIZ_COUNT() ? '🏆' : '🌱';
+  $('resText').textContent = S.score===QUIZ_COUNT() ? '全問せいかい！すごい！' : 'よくがんばった！';
+  $('resDetail').innerHTML = 'せいかい <b>'+S.score+' / '+QUIZ_COUNT()+'</b>問　'+st+
+    (S.wrong.length ? '<br>まちがえた もんだい:<br>'+S.wrong.map(w=>w.q+' → <b>'+w.a+'</b>').join('<br>')
+                    : '<br>まちがいゼロ！あいぼん ばっちり！')+
+    '<br>つぎは 💡「くふうで使うには？」も みてね！';
+  const b=loadBest();
+  const prev=b[S.mode];
+  const updated=(!prev || S.score>prev.score);
+  if(updated){ b[S.mode]={score:S.score,date:new Date().toISOString().slice(0,10)}; saveBest(b); }
+  $('resBest').textContent = updated ? '⭐ ハイスコア こうしん！（'+MODE_INFO[S.mode].name+'）' : 'ハイスコアは '+stars(prev.score,QUIZ_COUNT())+'（'+prev.score+'問）';
+  renderBest();
+  show('scr-result');
+}
+
+// ===== イベント =====
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>startQuiz(b.dataset.mode)));
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{ renderBest(); show('scr-title'); }));
+$('btnLearn').onclick=()=>show('scr-learn');
+$('btnKufu').onclick=()=>show('scr-kufu');
+$('btnKufu2').onclick=()=>show('scr-kufu');
+$('btnAgain').onclick=()=>startQuiz(S.mode);
+document.querySelectorAll('.pad [data-d]').forEach(b=>b.addEventListener('click',()=>press(b.dataset.d)));
+$('btnDel').onclick=()=>press('del');
+$('btnOk').onclick=()=>press('ok');
+document.addEventListener('keydown',e=>{
+  if(!$('scr-quiz').classList.contains('active')) return;
+  if(/^[0-9]$/.test(e.key)) press(e.key);
+  else if(e.key==='Backspace') press('del');
+  else if(e.key==='Enter') press('ok');
+});
+renderPairs();
+renderBest();
+</script>
+</body>
+</html>
