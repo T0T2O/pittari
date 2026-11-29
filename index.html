@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>きりのよい数をつくる「あいぼん」</title>
+<title>きりのよい数をつくる「あいぼう」</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body {
@@ -64,17 +64,17 @@
 
 <!-- ============ タイトル ============ -->
 <div class="screen active" id="scr-title">
-  <h1>🤝 きりのよい数をつくる<br>「あいぼん」 🤝</h1>
-  <div class="sub">あいぼんを おぼえて、けいさんを くふう しよう！</div>
-  <button class="btn b-learn" id="btnLearn">📖 あいぼんを まなぶ
-    <small>10・100・1000・かけ算の あいぼん表</small></button>
-  <button class="btn b-10" data-mode="add10">🟦 10のあいぼん クイズ
+  <h1>🤝 きりのよい数をつくる<br>「あいぼう」 🤝</h1>
+  <div class="sub">あいぼうを おぼえて、けいさんを くふう しよう！</div>
+  <button class="btn b-learn" id="btnLearn">📖 あいぼうを まなぶ
+    <small>10・100・1000・かけ算の あいぼう表</small></button>
+  <button class="btn b-10" data-mode="add10">🟦 10のあいぼう クイズ
     <small>7＋□＝10 みたいな もんだい 10問</small></button>
-  <button class="btn b-100" data-mode="add100">🟥 100のあいぼん クイズ
+  <button class="btn b-100" data-mode="add100">🟥 100のあいぼう クイズ
     <small>98＋□＝100 みたいな もんだい 10問</small></button>
-  <button class="btn b-1000" data-mode="add1000">🟪 1000のあいぼん クイズ
+  <button class="btn b-1000" data-mode="add1000">🟪 1000のあいぼう クイズ
     <small>600＋□＝1000 みたいな もんだい 10問</small></button>
-  <button class="btn b-mul" data-mode="mul">🟧 かけ算のあいぼん クイズ
+  <button class="btn b-mul" data-mode="mul">🟧 かけ算のあいぼう クイズ
     <small>25×□＝100 みたいな もんだい 10問</small></button>
   <button class="btn b-kufu" id="btnKufu">💡 くふうで使うには？
     <small>98＋57 や 25×37×4 の 計算のコツ</small></button>
@@ -84,27 +84,27 @@
 <!-- ============ まなぶ ============ -->
 <div class="screen" id="scr-learn">
   <div class="card">
-    <h2>🤝 あいぼんって？</h2>
+    <h2>🤝 あいぼうって？</h2>
     <p>たすと <span class="hl">きりのよい数（10・100・1000）</span>に なる、ふたり组の ことだよ。</p>
-    <p>「7の あいぼんは 3」「98の あいぼんは 2」みたいに ね！</p>
+    <p>「7の あいぼうは 3」「98の あいぼうは 2」みたいに ね！</p>
   </div>
   <div class="card">
-    <h2>🟦 10のあいぼん</h2>
+    <h2>🟦 10のあいぼう</h2>
     <table class="pair" id="pair10"></table>
   </div>
   <div class="card">
-    <h2>🟥 100のあいぼん（いちおし！）</h2>
+    <h2>🟥 100のあいぼう（いちおし！）</h2>
     <table class="pair" id="pair100"></table>
   </div>
   <div class="card">
-    <h2>🟪 1000のあいぼん（じゅうおし！）</h2>
+    <h2>🟪 1000のあいぼう（じゅうおし！）</h2>
     <table class="pair" id="pair1000"></table>
   </div>
   <div class="card">
-    <h2>🟧 かけ算のあいぼん</h2>
-    <p>かけ算にも あいぼんが いるよ！</p>
+    <h2>🟧 かけ算のあいぼう</h2>
+    <p>かけ算にも あいぼうが いるよ！</p>
     <div class="ex">2×5＝10　　25×<b>4</b>＝100　　125×<b>8</b>＝1000</div>
-    <p>25と4、125と8 は だいじな あいぼん！</p>
+    <p>25と4、125と8 は だいじな あいぼう！</p>
   </div>
   <div class="btnrow">
     <button class="b-kufu btn" id="btnKufu2">💡 くふうで使うには？ ▶</button>
@@ -115,23 +115,23 @@
 <!-- ============ くふうで使う ============ -->
 <div class="screen" id="scr-kufu">
   <div class="card">
-    <h2>💡 あいぼんで かずを かぞえやすく！</h2>
+    <h2>💡 あいぼうで かずを かぞえやすく！</h2>
     <div class="ex">
       ＜たし算＞<br>
       <b>98＋57</b> は…<br>
-      98の あいぼんは <b>2</b>。98＋2＝100 に してから、<br>
+      98の あいぼうは <b>2</b>。98＋2＝100 に してから、<br>
       100＋55＝<b>155</b>　これで あたまの中 らくらく！
     </div>
     <div class="ex">
       ＜ひき算＞<br>
       <b>100−64</b> は…<br>
-      「64と いくつで 100に なる？」＝ 64の あいぼん <b>36</b>！<br>
+      「64と いくつで 100に なる？」＝ 64の あいぼう <b>36</b>！<br>
       じゃんび を かえると すっと ひけるよ。
     </div>
     <div class="ex">
       ＜かけ算（たし算より ざっくりのぞいて！）＞<br>
       <b>25×37×4</b> は…<br>
-      25の あいぼんは 4。はやく 25×4＝100 に してから、<br>
+      25の あいぼうは 4。はやく 25×4＝100 に してから、<br>
       100×37＝<b>3700</b>　じゅん番を かえるだけ！
     </div>
     <div class="ex">
@@ -140,7 +140,7 @@
     </div>
   </div>
   <div class="btnrow">
-    <button class="b-100 btn" data-mode="add100">🟥 100のあいぼん を れんしゅう ▶</button>
+    <button class="b-100 btn" data-mode="add100">🟥 100のあいぼう を れんしゅう ▶</button>
     <button class="b-home btn" data-home>🏠 もどる</button>
   </div>
 </div>
@@ -185,14 +185,14 @@
 function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
 function pick(arr){ return arr[randInt(0,arr.length-1)]; }
 
-// 10のあいぼん: a＋□＝10 / □＋a＝10
+// 10のあいぼう: a＋□＝10 / □＋a＝10
 function genAdd10(){
   const a=randInt(1,9);
   const front=Math.random()<0.5;
-  return front ? {q:a+'＋□＝10', a:10-a, tip:a+'の あいぼんは '+(10-a)+'！'}
-               : {q:'□＋'+a+'＝10', a:10-a, tip:a+'の あいぼんは '+(10-a)+'！'};
+  return front ? {q:a+'＋□＝10', a:10-a, tip:a+'の あいぼうは '+(10-a)+'！'}
+               : {q:'□＋'+a+'＝10', a:10-a, tip:a+'の あいぼうは '+(10-a)+'！'};
 }
-// 100のあいぼん: 98＋□＝100 / □＋45＝100
+// 100のあいぼう: 98＋□＝100 / □＋45＝100
 function genAdd100(){
   const r=Math.random();
   let a;
@@ -200,17 +200,17 @@ function genAdd100(){
   else if(r<0.8){ a=randInt(1,19)*5; }        // 5の倍数（75,45…）
   else { a=randInt(1,99); }                   // その他 2けた
   const front=Math.random()<0.5;
-  return front ? {q:a+'＋□＝100', a:100-a, tip:a+'の あいぼんは '+(100-a)+'！'}
-               : {q:'□＋'+a+'＝100', a:100-a, tip:a+'の あいぼんは '+(100-a)+'！'};
+  return front ? {q:a+'＋□＝100', a:100-a, tip:a+'の あいぼうは '+(100-a)+'！'}
+               : {q:'□＋'+a+'＝100', a:100-a, tip:a+'の あいぼうは '+(100-a)+'！'};
 }
-// 1000のあいぼん: 600＋□＝1000 / □＋370＝1000（10の倍数）
+// 1000のあいぼう: 600＋□＝1000 / □＋370＝1000（10の倍数）
 function genAdd1000(){
   const a=randInt(1,99)*10;
   const front=Math.random()<0.5;
-  return front ? {q:a+'＋□＝1000', a:1000-a, tip:a+'の あいぼんは '+(1000-a)+'！'}
-               : {q:'□＋'+a+'＝1000', a:1000-a, tip:a+'の あいぼんは '+(1000-a)+'！'};
+  return front ? {q:a+'＋□＝1000', a:1000-a, tip:a+'の あいぼうは '+(1000-a)+'！'}
+               : {q:'□＋'+a+'＝1000', a:1000-a, tip:a+'の あいぼうは '+(1000-a)+'！'};
 }
-// かけ算のあいぼん: 25×□＝100 / □×4＝100 など（2×5=10, 4×25=100, 8×125=1000 系）
+// かけ算のあいぼう: 25×□＝100 / □×4＝100 など（2×5=10, 4×25=100, 8×125=1000 系）
 const MUL_PAIRS=[ // [たがけられる側を必ず整数にする组]
   [2,5,10],[5,2,10],
   [4,25,100],[25,4,100],[20,5,100],[50,2,100],[10,10,100],
@@ -219,8 +219,8 @@ const MUL_PAIRS=[ // [たがけられる側を必ず整数にする组]
 function genMul(){
   const [x,y,t]=pick(MUL_PAIRS);
   const front=Math.random()<0.5; // front: 左が x、□が y
-  return front ? {q:x+'×□＝'+t, a:y, tip:x+'の あいぼんは '+y+'！'}
-               : {q:'□×'+y+'＝'+t, a:x, tip:y+'の あいぼんは '+x+'！'};
+  return front ? {q:x+'×□＝'+t, a:y, tip:x+'の あいぼうは '+y+'！'}
+               : {q:'□×'+y+'＝'+t, a:x, tip:y+'の あいぼうは '+x+'！'};
 }
 function genQuiz(mode){
   if(mode==='add10') return genAdd10();
@@ -231,8 +231,8 @@ function genQuiz(mode){
 }
 // モード名と1回の問題数
 const MODE_INFO={
-  add10:{name:'🟦 10のあいぼん'}, add100:{name:'🟥 100のあいぼん'},
-  add1000:{name:'🟪 1000のあいぼん'}, mul:{name:'🟧 かけ算のあいぼん'}
+  add10:{name:'🟦 10のあいぼう'}, add100:{name:'🟥 100のあいぼう'},
+  add1000:{name:'🟪 1000のあいぼう'}, mul:{name:'🟧 かけ算のあいぼう'}
 };
 function QUIZ_COUNT(){ return 10; }
 // 記録の文言（星の数）: 正解数から 1〜3つ
@@ -242,7 +242,7 @@ function stars(score,total){
   if(score>=Math.ceil(total*0.4)) return '🌟';
   return '🌱';
 }
-// まなぶ画面の あいぼん表の行（stepごとに ぼうりょく。全部が ペアになることを 備考に出す）
+// まなぶ画面の あいぼう表の行（stepごとに ぼうりょく。全部が ペアになることを 備考に出す）
 function pairRows(target, step){
   const rows=[];
   for(let i=step;i<target;i+=step){ rows.push([i,target-i]); }
@@ -275,8 +275,8 @@ function sndDone(){ [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.18)
 function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); $(id).classList.add('active'); window.scrollTo(0,0); }
 
 // ===== 記録 =====
-function loadBest(){ try{ return JSON.parse(localStorage.getItem('aibon_best')||'{}'); }catch(e){ return {}; } }
-function saveBest(b){ try{ localStorage.setItem('aibon_best',JSON.stringify(b)); }catch(e){} }
+function loadBest(){ try{ return JSON.parse(localStorage.getItem('aibou_best')||'{}'); }catch(e){ return {}; } }
+function saveBest(b){ try{ localStorage.setItem('aibou_best',JSON.stringify(b)); }catch(e){} }
 function renderBest(){
   const b=loadBest(); const rows=[];
   for(const k of Object.keys(MODE_INFO)){
@@ -294,8 +294,8 @@ function renderPairs(){
     return h;
   };
   $('pair10').innerHTML = mk(10,1,'こども','こども')+'<p style="font-size:13px;margin-top:6px;">※ ぜんぶで 4ペア（1と9、2と8、3と7、4と6）</p>';
-  $('pair100').innerHTML = mk(100,10,'きょう','きょう')+'<p style="font-size:13px;margin-top:6px;">※ じゅうの位が そろうと あいぼんは ひとつ ずれれば いい（例：98の あいぼんは 2）</p>';
-  $('pair1000').innerHTML = mk(1000,100,'だい','だい')+'<p style="font-size:13px;margin-top:6px;">※ 100の あいぼんが できれば 1000も おなじ しくみ！</p>';
+  $('pair100').innerHTML = mk(100,10,'きょう','きょう')+'<p style="font-size:13px;margin-top:6px;">※ じゅうの位が そろうと あいぼうは ひとつ ずれれば いい（例：98の あいぼうは 2）</p>';
+  $('pair1000').innerHTML = mk(1000,100,'だい','だい')+'<p style="font-size:13px;margin-top:6px;">※ 100の あいぼうが できれば 1000も おなじ しくみ！</p>';
 }
 
 // ===== クイズ進行 =====
@@ -345,7 +345,7 @@ function finishQuiz(){
   $('resText').textContent = S.score===QUIZ_COUNT() ? '全問せいかい！すごい！' : 'よくがんばった！';
   $('resDetail').innerHTML = 'せいかい <b>'+S.score+' / '+QUIZ_COUNT()+'</b>問　'+st+
     (S.wrong.length ? '<br>まちがえた もんだい:<br>'+S.wrong.map(w=>w.q+' → <b>'+w.a+'</b>').join('<br>')
-                    : '<br>まちがいゼロ！あいぼん ばっちり！')+
+                    : '<br>まちがいゼロ！あいぼう ばっちり！')+
     '<br>つぎは 💡「くふうで使うには？」も みてね！';
   const b=loadBest();
   const prev=b[S.mode];
